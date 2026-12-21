@@ -1,0 +1,16 @@
+# Rev B / 实物验证记录
+
+Only design checks have run. Record the build revision, instrument settings, supply limit and firmware revision with every measurement. 以下实测项均未完成。先空板检查，断电插拔卡。
+
+| Check / 项目 | Status | Evidence or next measurement |
+|---|---|---|
+| ERC / DRC + schematic parity | Pass | [ERC](hardware/Rev-B/checks/ERC.txt) · [DRC](hardware/Rev-B/checks/DRC.txt) |
+| Mechanical / 卡座与插拔 | Pending | Card orientation, travel, access and USB shell clearance |
+| Power / 电源 | Pending | Check for shorts, use current-limited 5 V with no card, log VIN and 3V2 |
+| USB / 串口 | Pending | Check J1 enumeration, J2 UART, reset and manual boot |
+| Card supply / 卡电源 | Pending | Verify EN low and VSIM off at reset. Change SEL only while disabled. Confirm voltage before using an authorized test card. |
+| Card software / 驱动 | Pending | Requires a separate implementation. Do not publish card identifiers. |
+| Signal integrity / 信号 | Pending | Scope CARD_CLK at its return transition. Review GPIO2 before high-speed use. |
+| RF / 射频 | Pending | Receive-only evaluation in a controlled lab. No over-the-air transmission. |
+
+Report unexpected behavior with power removed if the board overheats. Never post IMSI, ICCID, SIM keys, personal information or network captures.
