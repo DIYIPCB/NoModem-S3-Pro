@@ -1,3 +1,0 @@
-(fp_lib_table
-(version 7)
-(lib (name "NMS3")(type "KiCad")(uri "${KIPRJMOD}/NMS3.pretty")(options "")(descr "SIM8055 4FF push pull")))
