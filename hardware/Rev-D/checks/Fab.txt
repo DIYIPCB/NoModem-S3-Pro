@@ -1,0 +1,3 @@
+Copper (µm, top first) = [35.0, 15.2, 15.2, 35.0]
+Dielectric (µm, top first) = [210.4, 1065.0, 210.4]
+Job metadata matches the supplied fabrication parameters.

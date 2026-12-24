@@ -1,0 +1,45 @@
+{
+  "code": "DIYI-04L-1.6-7628",
+  "layers": 4,
+  "thickness": 1.6,
+  "outer_copper": 1,
+  "inner_copper": 0.5,
+  "rows": [
+    [
+      "L1",
+      "Outer copper (1 oz)",
+      "0.0350"
+    ],
+    [
+      "PP",
+      "7628 RC49% prepreg",
+      "0.2104"
+    ],
+    [
+      "L2",
+      "Inner copper (0.5 oz)",
+      "0.0152"
+    ],
+    [
+      "Core",
+      "FR-4 core",
+      "1.0650"
+    ],
+    [
+      "L3",
+      "Inner copper (0.5 oz)",
+      "0.0152"
+    ],
+    [
+      "PP",
+      "7628 RC49% prepreg",
+      "0.2104"
+    ],
+    [
+      "L4",
+      "Outer copper (1 oz)",
+      "0.0350"
+    ]
+  ],
+  "label": "DIYI-04L-1.6-7628"
+}
