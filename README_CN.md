@@ -41,7 +41,11 @@ R5 移至主控 UART0 发送端附近，电阻前走线缩短至 1.8 mm。新增
 
 正面朝上，两个 USB-C 接口朝下。烧录和查看串口日志用右侧 **UART**，左侧 **USB** 直连 ESP32-S3。右侧 CH343P 通过 DTR、RTS 和两只三极管控制自动下载与重启。用支持这两条控制线的驱动和 esptool 默认复位方式，正常烧录无需按键。自动切换时序待实测。
 
-Rev D 沿用三枚手动恢复焊盘，保留 GPIO21 上的 USER 键。手动恢复时使用 **RECOVERY** 一排的三个焊盘。保持 IO0 接地，短接 EN 与 GND 后松开，再松开 IO0。TP1 是 SIM 接口使能端，不能用于复位主控。
+**手动恢复**　正面朝上，USB 接口在下，应急焊盘从左至右依次为 **TP10 EN、TP11 GND、TP12 BOOT**。保持 TP12（GPIO0）接地，短接 TP10（MCU_EN）与 TP11 后松开 TP10，进入 ROM 下载模式后再松开 TP12。TP1 控制 SIM 接口使能。
+
+**[测试点说明与操作注意事项](hardware/Rev-D/README.md)** · [背面丝印等比例打印图](hardware/Rev-D/Rear-1to1.pdf)
+
+背面表格的测试点按正面观察顺序排列。TP1–TP5 属于主控侧 3.20 V 逻辑，测卡电源请用 TP6。换卡前须拔掉两根 USB 线并断开其他电源。禁止从排针、3V2 或 VIN 反向供电。排针 J5 上的 GPIO38 同时通过 R19 驱动 LED3。
 
 [Rev D 设计文件](hardware/Rev-D) · [原理图](hardware/Rev-D/Schematic.pdf) · [物料清单](hardware/Rev-D/BOM.csv) · [生产文件](hardware/Rev-D/fabrication)
 
@@ -62,8 +66,8 @@ Rev D 沿用三枚手动恢复焊盘，保留 GPIO21 上的 USER 键。手动恢
 | --- | --- |
 | ESP32-S3-WROOM-1U-N16R8 | 模组带外接天线接口，板上无独立 LTE 射频前端。 |
 | J1 和 J2 | 原生 USB 接 GPIO19/20，CH343P 桥接 UART0 的 GPIO43/44。DTR、RTS 控制自动下载和复位。 |
-| J3 Nano-SIM | GCT SIM8055 卡座和 TXS4555 接口，卡侧可选 1.8 V 或 2.95 V。EN 9、SEL 10、I/O 11、RST 12、CLK 13、CD 14。 |
-| 测试点和排针 | TP1–5 引出主控侧信号，TP6–9 分别为 VSIM、GND、3V2、VIN。TP10–12 为 EN、GND、IO0 三个应急焊盘。TP13 和 TP14 分别为 VBUS1 和 VBUS2。两组 10 针排针使用 3.2 V 逻辑电平。 |
+| J3 Nano-SIM | GCT SIM8055 卡座和 TXS4555 接口，卡侧可选 1.8 V 或 2.95 V。SIM_EN 9、SEL 10、DATA 11、RST 12、CLK 13、CD 14。 |
+| 测试点和排针 | TP1–5 引出主控侧信号，TP6–9 分别为 VSIM、GND、3V2、VIN。TP10–12 为 MCU_EN、GND、GPIO0 三个应急焊盘。TP13 和 TP14 分别为 VBUS1 和 VBUS2。两组 10 针排针使用 3.2 V 逻辑电平。 |
 
 ## 与原版 NoModem 的关系
 
@@ -75,6 +79,16 @@ Rev D 沿用三枚手动恢复焊盘，保留 GPIO21 上的 USER 键。手动恢
 
 - **机械试装**　按 100% 比例打印 [1:1 试装图](hardware/Rev-D/Footprint-1to1.pdf)，检查板边能否留出手指拔卡的空间。
 - **布局复核**　参考 [EMC 初筛结果](hardware/Rev-D/checks/EMC-screen.csv)，检查 J2 D+、GPIO 的回流路径和 SIM 时钟走线。
-- **实物测试**　按[首件检查清单](TESTING.md)记录板号、仪器及测量结果，提交到 [Issues](https://github.com/DIYIPCB/NoModem-S3-Pro/issues)。公开前请删除卡号、密钥和位置数据。
+- **实物测试**　按 [Rev D 首件测试表](hardware/Rev-D/BRINGUP.csv)记录板号、仪器及测量结果，提交到 [Issues](https://github.com/DIYIPCB/NoModem-S3-Pro/issues)。公开前请删除卡号、密钥和位置数据。
+
+## 贡献与致谢
+
+| 贡献内容 | 贡献者 |
+|---|---|
+| 原版 NoModem 项目 | [Jonathan Muller](https://github.com/jonathanmuller) 和 [上游贡献者](https://github.com/jonathanmuller/NoModem/graphs/contributors) |
+| Rev D 硬件设计 | [DIYIPCB](https://www.diyipcb.com/projects/nomodem-s3-pro/) |
+| PCB 设计与文档辅助 | OpenAI Codex |
+| Rev C 设计评审及测试方案 | [Denys (@disclaimer8)](https://github.com/disclaimer8) |
+| Rev D 引脚表、背面丝印及 SIM 测试点使用评审 | [Hank (@HankGrimm)](https://github.com/HankGrimm) |
 
 [贡献指南](CONTRIBUTING.md) · [硬件许可](LICENSE) · [第三方声明](THIRD_PARTY_NOTICES.md) · [项目介绍博客（英文）](https://esp32s.com/blog/nomodem-esp32-s3-lte-diyipcb-nano-sim/)

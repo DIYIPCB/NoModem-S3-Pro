@@ -4,6 +4,10 @@
 
 ![Rev D KiCad render](Perspective.png)
 
+## Silkscreen follow-up
+
+[Hank (@HankGrimm)](https://github.com/HankGrimm) reviewed the pin map and the original Rev D legend. The updated legend separates SIM_EN from MCU_EN, identifies TP1–TP14 and distinguishes connector power from VIN. Read the [probe guide](PROBING.md) and check the [rear print](Rear-1to1.pdf) at 100%. Physical readability and electrical tests remain pending.
+
 ## Review priorities
 
 | Report | Rev D change | What remains open |
@@ -21,7 +25,7 @@ The trace lengths are routed centerline lengths and exclude via barrels. D+ and 
 1. Start without a SIM, peripherals or a host PC. Inspect polarity, resistance and shorts. Use a current-limited 5 V source and protected USB fixtures. Confirm safe power behavior before connecting hosts. Use a short ground spring at C8. Check the [TLV62569 limits](https://www.ti.com/lit/ds/symlink/tlv62569.pdf) before any further hot-plug trials. Stop and review a VIN peak outside the 5.5 V recommended input range. The 6 V absolute maximum is not an operating target.
 2. Check each port alone and both connection orders. Compare an unpowered cold start with removal after both ports were connected. Record the inactive VBUS and its D+ together. Compare a high-impedance probe with a documented test load. Record time to 0.8 V as a comparison metric only. Never short VBUS to test discharge.
 3. With J1 continuously powered, disconnect J2 after setting each **physical** DTR#/RTS# state. Probe TP14, R20.2, R21.2, TP10 and TP12 together. Record EN release, GPIO0 at reset release, ROM messages and any re-enumeration. H/L deliberately pulls EN low before removal. L/H selects GPIO0 low. Equal levels release both controls. A powered CH343P can retain state after the cable is removed.
-4. Verify UART flashing, serial open/close, J1 enumeration, and manual recovery using IO0 to GND, momentary EN to GND, then release IO0. Repeat with both cable orientations. Verify simultaneous fit of wide plugs. Remove both supplies before changing cards.
+4. Verify UART flashing, serial open/close, J1 enumeration, and manual recovery using TP12 to TP11, a momentary connection from TP10 to TP11, then release TP12 after ROM entry. Repeat with both cable orientations. Verify simultaneous fit of wide plugs. Remove both supplies before changing cards.
 5. Record the build SHA, instruments, temperatures and captures. Redact card identifiers. Keep public results separate from shipping details.
 
 ## Checks

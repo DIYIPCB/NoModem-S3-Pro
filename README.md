@@ -43,9 +43,11 @@ R5 is now 1.8 mm from the ESP32-S3 UART0 transmitter. V1 and V2 expose each USB 
 
 With the connectors facing you, use the right **UART** port for flashing and serial logs. The CH343P drives EN and GPIO0 through two transistors. With a compatible driver and the default esptool reset sequence, you can flash without holding a button. The left **USB** port connects directly to the ESP32-S3.
 
-Rev D retains three **RECOVERY** pads. The only pushbutton is USER on GPIO21. The new front silkscreen labels both ports, and the back groups the GPIO assignments by function. The automatic reset sequence still needs a bench test.
+**Manual recovery** — With the component side facing up and both USB ports at the bottom, the recovery pads read **TP10 EN · TP11 GND · TP12 BOOT** from left to right. Hold TP12 (GPIO0) to TP11, briefly connect TP10 (MCU_EN) to TP11 and release TP10. Release TP12 once the ROM downloader starts. TP1 enables the SIM interface.
 
-To enter the ROM downloader manually, hold **IO0** to **GND**, briefly connect **EN** to **GND**, release EN, then release IO0. Use the three recovery pads together. TP1 controls the SIM interface.
+**[Probe guide and pin map](hardware/Rev-D/PROBING.md)** · [Rear legend at actual size](hardware/Rev-D/Rear-1to1.pdf)
+
+The rear legend lists the test pads in **front-view order**. TP1–TP5 carry MCU-side 3.20 V logic. For card power use TP6. Disconnect **both** USB cables and any other power before changing cards. Do not feed power into the headers, 3V2 or VIN. GPIO38 on J5 also drives LED3 through R19.
 
 ## AI-assisted hardware design
 
@@ -72,8 +74,8 @@ Use files from one revision for each build. Download the repository at the commi
 | --- | --- |
 | ESP32-S3-WROOM-1U-N16R8 | External antenna connector on the module. No dedicated LTE RF front end. |
 | J1 and J2 | Native USB on GPIO19/20. CH343P bridges UART0 on GPIO43/44. DTR and RTS control automatic boot and reset. |
-| J3 Nano-SIM | GCT SIM8055 and TXS4555, selectable 1.8 V or 2.95 V. EN 9, SEL 10, I/O 11, RST 12, CLK 13, CD 14. |
-| Test points and headers | TP1–5 expose host control signals. TP6–9 expose VSIM, GND, 3V2 and VIN. TP10–12 expose EN, GND and GPIO0 for recovery. TP13 and TP14 expose VBUS1 and VBUS2. Two 10-pin headers use 3.2 V logic. |
+| J3 Nano-SIM | GCT SIM8055 and TXS4555, selectable 1.8 V or 2.95 V. SIM_EN 9, SEL 10, DATA 11, RST 12, CLK 13, CD 14. |
+| Test points and headers | TP1–5 expose SIM_EN, SEL, DATA, RST and CLK. TP6–9 expose VSIM, GND, 3V2 and VIN. TP10–12 expose EN, GND and GPIO0 for recovery. TP13 and TP14 expose VBUS1 and VBUS2. Two 10-pin headers use 3.2 V logic. |
 
 ## How this relates to NoModem
 
@@ -87,9 +89,9 @@ A useful report can be as short as three lines. What did you test? What did you 
 
 - **Mechanical fit** — Check the clearance around J1 and J2 with both USB cables plugged in. Include the plug dimensions in your report.
 - **Layout review** — Inspect J2 D+, the GPIO return paths and the SIM clock routing in the [EMC screening report](hardware/Rev-D/checks/EMC-screen.csv).
-- **Bench testing** — Follow the [bring-up checklist](TESTING.md). Share the board revision, instruments and measurements in an [issue](https://github.com/DIYIPCB/NoModem-S3-Pro/issues). Remove card identifiers, credentials and location data.
+- **Bench testing** — Use the [Rev D measurement sheet](hardware/Rev-D/BRINGUP.csv). Share the board revision, instruments and measurements in an [issue](https://github.com/DIYIPCB/NoModem-S3-Pro/issues). Remove card identifiers, credentials and location data.
 
-## Credits & acknowledgments
+## Credits & Acknowledgments
 
 | Role | Credit |
 | --- | --- |
@@ -97,6 +99,7 @@ A useful report can be as short as three lines. What did you test? What did you 
 | Rev D hardware design | [DIYIPCB](https://www.diyipcb.com/projects/nomodem-s3-pro/) |
 | AI assistance with PCB design and documentation | OpenAI Codex |
 | Rev C design feedback and test proposals | [Denys (@disclaimer8)](https://github.com/disclaimer8) |
+| Rev D pin map, rear silkscreen and SIM probing review | [Hank (@HankGrimm)](https://github.com/HankGrimm) |
 | Physical validation | Pending. DIYIPCB welcomes independent reviewers and bench testers. |
 
 DIYIPCB runs this hardware project independently.
