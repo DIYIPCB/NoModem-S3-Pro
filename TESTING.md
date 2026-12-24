@@ -2,6 +2,8 @@
 
 Only design checks have run. Record the build revision, instrument settings, supply limit and firmware revision with every measurement. 以下实测项均未完成。先空板检查，断电插拔卡。
 
+For the first assembled board, use the [Rev C dual USB, power and reset worksheet / 双 USB 与供电验证](hardware/Rev-C/USB-TESTS.md). Record the order of cable insertion and removal.
+
 | Check / 项目 | Status | Evidence or next measurement |
 |---|---|---|
 | ERC / DRC + schematic parity | Pass | [ERC](hardware/Rev-C/checks/ERC.txt) · [DRC](hardware/Rev-C/checks/DRC.txt) |
