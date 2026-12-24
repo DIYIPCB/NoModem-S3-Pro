@@ -1,0 +1,14 @@
+﻿Test,Setup,Capture,Commit,Board ID,Instruments / load,Temperature C,Measurements,Waveform file,Status
+1,Unpowered inspection,"D1/D2 bands, shorts, footprint fit and DNP",,,,,,,PENDING
+2,J1 cold only,"C8 peak, TP8, TP14, J2 D+ and boot",,,,,,,PENDING
+3,J2 cold only,"C8 peak, TP8, TP13, J1 D+ and boot",,,,,,,PENDING
+4,"J1 then J2, remove J1","TP13, J1 D+, time to 0.8V, C8, rail minimum",,,,,,,PENDING
+5,"J2 then J1, remove J2","TP14, J2 D+, time to 0.8V, C8, rail minimum",,,,,,,PENDING
+6,"J1 stays on, remove J2 at DTR#/RTS# H/H","TP14, R20.2, R21.2, TP10, TP12, release timing and ROM log",,,,,,,PENDING
+7,"J1 stays on, remove J2 at DTR#/RTS# H/L","TP14, R20.2, R21.2, TP10, TP12, release timing and ROM log",,,,,,,PENDING
+8,"J1 stays on, remove J2 at DTR#/RTS# L/H","TP14, R20.2, R21.2, TP10, TP12, release timing and ROM log",,,,,,,PENDING
+9,"J1 stays on, remove J2 at DTR#/RTS# L/L","TP14, R20.2, R21.2, TP10, TP12, release timing and ROM log",,,,,,,PENDING
+10,"Warm and ambient, both orders","Record D1/D2 forward drop, load and inactive VBUS with and without known load",,,,,,,PENDING
+11,UART and USB,"Flash cycles, serial open/close, manual recovery and both cable orientations",,,,,,,PENDING
+12,Two wide plugs,"Plug dimensions, fit and strain",,,,,,,PENDING
+13,"SIM power, no card","SIM_EN low, VSIM off, verify selector before fitting an authorized test card with power removed",,,,,,,PENDING
